@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول - abosham</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="center">
+  <div class="card login-card">
+    <h2>دخول لوحة abosham</h2>
+    <input id="pass" type="password" placeholder="أدخل كلمة المرور">
+    <button id="loginBtn">دخول</button>
+    <p id="msg" class="muted"></p>
+  </div>
+  <p class="foot">لوحة مصممة للعمل مع API: <code>https://syraia.free.nf/api.php</code></p>
+</div>
+<script>
+document.getElementById('loginBtn').addEventListener('click', function(){
+  const p = document.getElementById('pass').value.trim();
+  if(p === '5000'){
+    localStorage.setItem('abosham_logged','1');
+    location.href = 'index.html';
+  } else {
+    document.getElementById('msg').innerText = 'كلمة المرور خاطئة';
+  }
+});
+// إذا تم الولوج مباشرة إلى admin مع تسجيل دخول سابق، نعيد التوجيه
+if(localStorage.getItem('abosham_logged') === '1' && location.pathname.endsWith('admin.html')){
+  // لا تغيير
+}
+</script>
+</body>
+</html>

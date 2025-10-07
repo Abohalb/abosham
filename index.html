@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم - abosham</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>لوحة التحكم — abosham</h1><button id="logout">خروج</button></header>
+<main>
+  <section class="card form-card">
+    <h3>إضافة مستخدم جديد</h3>
+    <div class="grid">
+      <input id="name" placeholder="اسم المستخدم">
+      <input id="password" placeholder="كلمة السر">
+      <input id="link" placeholder="رابط IPTV (m3u أو xtream)">
+      <input id="duration" type="number" placeholder="مدة الاشتراك (أيام)">
+    </div>
+    <div class="actions"><button id="addBtn">إضافة مستخدم</button><button id="refreshBtn">تحديث القائمة</button></div>
+    <p id="status" class="muted"></p>
+  </section>
+
+  <section class="card table-card">
+    <h3>المستخدمون</h3>
+    <table id="usersTable">
+      <thead><tr><th>الاسم</th><th>كلمة السر</th><th>الرابط</th><th>المدة</th><th>إجراءات</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="foot">API: <code>https://syraia.free.nf/api.php</code> — تأكد من تفعيل CORS في ملف api.php إن واجهت مشاكل</footer>
+<script src="script.js"></script>
+</body>
+</html>
